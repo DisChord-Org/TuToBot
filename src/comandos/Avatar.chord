@@ -1,9 +1,8 @@
 nuevo comando Avatar {
-    descripcion "Obtener el avatar de un usuario";
-
+    descripcion "Obtener el avatar de un usuario"
     opciones {
         mencion {
-            opcion "usuario"
+            tipo  "usuario"
             descripcion "El usuario cuyo avatar quieres ver"
             requerido verdadero
         }

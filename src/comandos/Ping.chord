@@ -1,5 +1,5 @@
 nuevo comando Ping {
-    descripcion "¡Prueba la latencia del bot!";
+    descripcion "¡Prueba la latencia del bot!"
 
     enviar mensaje {
         contenido "¡Pong" mas cliente.ping mas "ms!"
