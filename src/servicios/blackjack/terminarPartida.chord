@@ -1,0 +1,22 @@
+// Juega el crupier, paga lo ganado y cierra la partida.
+// El tope de 100 XP lo aplica ServicioXP al añadir.
+importar { partidas } desde "./partidas"
+importar { xpAnadir } desde "../xp/cobrarYPagarXP"
+importar { xpSaldo, verXP } desde "../xp/saldoXP"
+
+exportar
+@asincrono
+funcion terminarPartida(id tipo texto) -> texto {
+    var p es partidas.obtener(id)
+    partidas.borrar(id)
+
+    p.jugarCrupier()
+    var r es p.resultado()
+    var texto es r.texto
+
+    si (r.cobro mayor 0) {
+        var recibido es xpAnadir(id, Mates.truncar(p.apuesta por r.cobro))
+        texto es "{texto} Cobras {verXP(recibido)} XP."
+    }
+    devolver p.mesa(falso) mas intro mas texto mas " Saldo: {xpSaldo(id)} XP."
+}

@@ -1,0 +1,16 @@
+// Botón "Plantarse": juega el crupier y se decide la partida.
+importar { partidas } desde "./partidas"
+importar { terminarPartida } desde "./terminarPartida"
+importar { actualizarMensaje } desde "./actualizarMensaje"
+
+exportar
+@asincrono
+funcion alPlantarse(interaccion, cliente) {
+    var id es interaccion.user.id
+    var texto es "No tienes ninguna partida en curso."
+
+    si (partidas.tiene(id)) {
+        texto es terminarPartida(id)
+    }
+    actualizarMensaje(interaccion, texto, id)
+}

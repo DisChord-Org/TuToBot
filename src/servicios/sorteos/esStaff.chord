@@ -1,0 +1,10 @@
+// STAFF_IDS en .env: ids separados por comas.
+importar { ent } desde "lib:ent"
+
+exportar funcion esStaff(id tipo texto) -> booleano {
+    var lista es ent.STAFF_IDS
+    si (lista igual indefinido) {
+        devolver falso
+    }
+    devolver lista.partir(",").tiene(id)
+}

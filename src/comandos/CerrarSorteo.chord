@@ -1,0 +1,10 @@
+importar { cerrarSorteo } desde "../servicios/sorteos/cerrarSorteo"
+
+nuevo comando CerrarSorteo {
+    descripcion "Staff: cierra el sorteo y elige ganador"
+    ignorar "Slashs"
+
+    enviar mensaje {
+        contenido cerrarSorteo(usuario.id)
+    }
+}

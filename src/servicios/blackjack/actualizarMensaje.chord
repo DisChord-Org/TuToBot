@@ -1,0 +1,10 @@
+// Cambia el texto del mensaje; si la partida ya acabó, quita los botones.
+importar { partidas } desde "./partidas"
+
+exportar funcion actualizarMensaje(interaccion, texto tipo texto, id tipo texto) {
+    var datos es { content texto }
+    si (no partidas.tiene(id)) {
+        datos.components es []
+    }
+    interaccion.update(datos)
+}

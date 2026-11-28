@@ -1,0 +1,27 @@
+importar { crearSorteo } desde "../servicios/sorteos/crearSorteo"
+
+nuevo comando CrearSorteo {
+    descripcion "Staff: abre un sorteo canjeable por XP"
+    ignorar "Slashs"
+    opciones {
+        premio {
+            tipo "texto"
+            descripcion "Qué se sortea"
+            requerido verdadero
+        }
+        coste {
+            tipo "entero"
+            descripcion "XP por participación"
+            requerido verdadero
+        }
+        maximo {
+            tipo "entero"
+            descripcion "Participaciones máximas por persona"
+            requerido verdadero
+        }
+    }
+
+    enviar mensaje {
+        contenido crearSorteo(usuario.id, premio, coste, maximo)
+    }
+}

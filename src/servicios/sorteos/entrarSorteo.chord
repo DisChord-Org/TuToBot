@@ -1,0 +1,28 @@
+// La participación se paga al entrar y no se devuelve, ganes o pierdas.
+importar { obtener, establecer } desde "lib:bdlocal"
+importar { RUTA_SORTEOS, hayAbierto, entradasDe } desde "./datosSorteo"
+importar { xpPagar } desde "../xp/cobrarYPagarXP"
+importar { xpSaldo } desde "../xp/saldoXP"
+
+exportar
+@asincrono
+funcion entrarSorteo(id tipo texto) -> texto {
+    si (no hayAbierto()) {
+        devolver "No hay ningún sorteo abierto."
+    }
+
+    var sorteo es obtener(RUTA_SORTEOS, "sorteo")
+    var entradas es entradasDe(id)
+    si (entradas mayor_igual sorteo.maximo) {
+        devolver "Ya has usado tus {sorteo.maximo} participaciones en este sorteo."
+    }
+
+    var pagado es xpPagar(id, sorteo.coste)
+    si (no pagado) {
+        devolver "Necesitas {sorteo.coste} XP para participar y tienes {xpSaldo(id)}."
+    }
+
+    var nuevas es entradas mas 1
+    establecer(RUTA_SORTEOS, "sorteo.participantes." mas id, nuevas)
+    devolver "Participas en {sorteo.premio} ({nuevas}/{sorteo.maximo}). Te quedan {xpSaldo(id)} XP."
+}

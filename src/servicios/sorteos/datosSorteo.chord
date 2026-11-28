@@ -1,0 +1,18 @@
+// El sorteo se guarda en datos/sorteos.json (solo hay uno a la vez).
+importar { cargar, obtener } desde "lib:bdlocal"
+
+exportar var RUTA_SORTEOS es "datos/sorteos.json"
+cargar(RUTA_SORTEOS)
+
+exportar funcion hayAbierto() -> booleano {
+    devolver obtener(RUTA_SORTEOS, "sorteo.abierto") igual verdadero
+}
+
+// Cuántas veces ha entrado ya un usuario en el sorteo.
+exportar funcion entradasDe(id tipo texto) -> numero {
+    var entradas es obtener(RUTA_SORTEOS, "sorteo.participantes." mas id)
+    si (entradas igual indefinido) {
+        devolver 0
+    }
+    devolver entradas
+}

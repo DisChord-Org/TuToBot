@@ -1,0 +1,18 @@
+// Botón "Pedir": una carta más.
+importar { partidas } desde "./partidas"
+importar { seguirPartida } desde "./seguirPartida"
+importar { actualizarMensaje } desde "./actualizarMensaje"
+
+exportar
+@asincrono
+funcion alPedir(interaccion, cliente) {
+    var id es interaccion.user.id
+    var p es partidas.obtener(id)
+    var texto es "No tienes ninguna partida en curso."
+
+    si (p no_igual indefinido) {
+        p.pedirCarta()
+        texto es seguirPartida(id, p)
+    }
+    actualizarMensaje(interaccion, texto, id)
+}

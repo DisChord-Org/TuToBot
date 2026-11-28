@@ -1,0 +1,13 @@
+// Si el jugador deja de pulsar botones (tiempo del recolector), pierde la apuesta.
+// Solo se borra si la partida sigue siendo la de este recolector: así un recolector
+// viejo no puede borrar una partida nueva del mismo jugador.
+importar { partidas } desde "./partidas"
+
+exportar funcion alTerminarElTiempo(razon, reiniciar, cliente, contexto) {
+    var id es contexto.author.id
+    var partida es partidas.obtener(id)
+
+    si (partida no_igual indefinido y partida.sesion igual contexto) {
+        partidas.borrar(id)
+    }
+}

@@ -1,0 +1,4 @@
+// Solo quien empezó la partida puede pulsar sus botones.
+exportar funcion soloAutor(interaccion, cliente, contexto) -> booleano {
+    devolver interaccion.user.id igual contexto.author.id
+}

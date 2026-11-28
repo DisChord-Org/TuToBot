@@ -1,0 +1,11 @@
+// Lo que se muestra después de cada jugada: el final, o las cartas y la pregunta.
+importar { terminarPartida } desde "./terminarPartida"
+
+exportar
+@asincrono
+funcion seguirPartida(id tipo texto, p) -> texto {
+    si (p.terminada()) {
+        devolver terminarPartida(id)
+    }
+    devolver p.mesa(verdadero) mas intro mas "¿Pides o te plantas?"
+}

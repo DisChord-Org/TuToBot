@@ -1,0 +1,10 @@
+// Un boleto por cada participación: { "ana": 2 } -> ["ana", "ana"]
+exportar funcion boletos(participantes) -> texto[] {
+    var lista es []
+    para (id en participantes) {
+        para (i en rango(participantes[id])) {
+            lista.agregar(id)
+        }
+    }
+    devolver lista
+}

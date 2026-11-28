@@ -1,0 +1,51 @@
+importar { empezarPartida } desde "../servicios/blackjack/empezarPartida"
+importar { alPedir } desde "../servicios/blackjack/alPedir"
+importar { alPlantarse } desde "../servicios/blackjack/alPlantarse"
+importar { soloAutor } desde "../servicios/blackjack/soloAutor"
+importar { alTerminarElTiempo } desde "../servicios/blackjack/alTerminarElTiempo"
+
+nuevo boton Pedir {
+    id "bj_pedir"
+    etiqueta "Pedir"
+    estilo "verde"
+}
+
+nuevo boton Plantarse {
+    id "bj_plantarse"
+    etiqueta "Plantarse"
+    estilo "rojo"
+}
+
+nuevo comando Blackjack {
+    descripcion "Juega al blackjack apostando XP (máx. 20)"
+    opciones {
+        apuesta {
+            tipo "entero"
+            descripcion "XP a apostar (1-20)"
+            requerido verdadero
+        }
+    }
+
+    var inicio es empezarPartida(usuario.id, apuesta, js("contexto"))
+
+    si (inicio.conBotones) {
+        var msg es enviar mensaje {
+            contenido inicio.texto
+            boton [ Pedir, Plantarse ]
+        }
+
+        recolector msg {
+            filtro soloAutor
+            tiempo 60000
+            alFinalizar alTerminarElTiempo
+            alPulsarId {
+                bj_pedir alPedir
+                bj_plantarse alPlantarse
+            }
+        }
+    } sino {
+        enviar mensaje {
+            contenido inicio.texto
+        }
+    }
+}

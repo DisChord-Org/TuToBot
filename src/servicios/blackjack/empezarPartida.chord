@@ -1,0 +1,30 @@
+// Cobra la apuesta y reparte. `sesion` identifica el comando que la empezó. Devuelve el texto y si hay que poner botones.
+importar { PartidaBlackjack } desde "../../modelos/PartidaBlackjack"
+importar { partidas } desde "./partidas"
+importar { seguirPartida } desde "./seguirPartida"
+importar { xpPagar } desde "../xp/cobrarYPagarXP"
+importar { xpSaldo } desde "../xp/saldoXP"
+
+var APUESTA_MAXIMA es 20
+
+exportar
+@asincrono
+funcion empezarPartida(id tipo texto, apuesta tipo numero, sesion) {
+    var inicio es { texto "" conBotones falso }
+
+    si (partidas.tiene(id)) {
+        inicio.texto es "Ya tienes una partida en curso."
+    } ademas si (apuesta menor 1 o apuesta mayor APUESTA_MAXIMA) {
+        inicio.texto es "La apuesta debe estar entre 1 y {APUESTA_MAXIMA} XP."
+    } ademas si (no xpPagar(id, apuesta)) {
+        inicio.texto es "No tienes {apuesta} XP (saldo: {xpSaldo(id)})."
+    } sino {
+        var partida es nuevo PartidaBlackjack(apuesta)
+        partida.sesion es sesion
+        partidas.poner(id, partida)
+        inicio.texto es seguirPartida(id, partida)
+        // Un 21 al repartir termina la partida enseguida: entonces no hay botones
+        inicio.conBotones es partidas.tiene(id)
+    }
+    devolver inicio
+}

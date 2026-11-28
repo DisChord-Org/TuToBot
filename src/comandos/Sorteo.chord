@@ -1,0 +1,9 @@
+importar { entrarSorteo } desde "../servicios/sorteos/entrarSorteo"
+
+nuevo comando Sorteo {
+    descripcion "Participa en el sorteo abierto pagando XP"
+
+    enviar mensaje {
+        contenido entrarSorteo(usuario.id)
+    }
+}

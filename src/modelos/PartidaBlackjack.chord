@@ -1,0 +1,55 @@
+// Las reglas de UNA partida de blackjack. No sabe nada de XP ni de Discord.
+importar { ManoBlackjack } desde "./ManoBlackjack"
+
+exportar clase PartidaBlackjack {
+    PartidaBlackjack(apuesta) {
+        esta.apuesta es apuesta
+        esta.jugador es nuevo ManoBlackjack()
+        esta.crupier es nuevo ManoBlackjack()
+    }
+
+    funcion pedirCarta() {
+        esta.jugador.robar()
+    }
+
+    // La partida acaba cuando llegas a 21 o te pasas.
+    funcion terminada() -> booleano {
+        devolver esta.jugador.puntos() mayor_igual 21
+    }
+
+    // El crupier pide cartas hasta llegar a 17.
+    funcion jugarCrupier() {
+        esta.crupier.robarHasta(17)
+    }
+
+    // Cuánto se cobra por cada XP apostado (0 = pierdes) y el mensaje.
+    funcion resultado() {
+        var tuyos es esta.jugador.puntos()
+        var suyos es esta.crupier.puntos()
+        var r es { cobro 0 texto "Pierdes {esta.apuesta} XP." }
+
+        si (tuyos mayor 21) {
+            devolver r
+        }
+        si (esta.jugador.esBlackjack() y suyos no_igual 21) {
+            r.cobro es 2.5
+            r.texto es "¡Blackjack!"
+        } ademas si (suyos mayor 21 o tuyos mayor suyos) {
+            r.cobro es 2
+            r.texto es "¡Ganas!"
+        } ademas si (tuyos igual suyos) {
+            r.cobro es 1
+            r.texto es "Empate, recuperas tu apuesta."
+        }
+        devolver r
+    }
+
+    // Las cartas de la mesa. Mientras se juega, del crupier solo se ve una.
+    funcion mesa(ocultarCrupier tipo booleano) -> texto {
+        var suMano es esta.crupier.ver()
+        si (ocultarCrupier) {
+            suMano es esta.crupier.primeraCarta() mas " ?"
+        }
+        devolver "Tú: {esta.jugador.ver()}" mas intro mas "Crupier: {suMano}"
+    }
+}

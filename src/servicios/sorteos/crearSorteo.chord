@@ -1,0 +1,26 @@
+// Solo el staff puede abrir sorteos, y solo uno a la vez.
+importar { establecer } desde "lib:bdlocal"
+importar { RUTA_SORTEOS, hayAbierto } desde "./datosSorteo"
+importar { esStaff } desde "./esStaff"
+
+exportar
+@asincrono
+funcion crearSorteo(id tipo texto, premio tipo texto, coste tipo numero, maximo tipo numero) -> texto {
+    si (no esStaff(id)) {
+        devolver "Solo el staff puede abrir sorteos."
+    }
+    si (hayAbierto()) {
+        devolver "Ya hay un sorteo abierto. Ciérralo antes de crear otro."
+    }
+
+    var sorteo es {
+        abierto verdadero
+        premio premio
+        coste coste
+        maximo maximo
+        participantes {}
+    }
+    establecer(RUTA_SORTEOS, "sorteo", sorteo)
+
+    devolver "Sorteo abierto: {premio}. Entrada: {coste} XP (máx. {maximo} por persona)."
+}

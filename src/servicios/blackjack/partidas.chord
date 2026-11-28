@@ -1,0 +1,2 @@
+// Las partidas en curso: una por jugador (id del usuario -> PartidaBlackjack).
+exportar var partidas es nuevo Mapa()

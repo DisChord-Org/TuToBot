@@ -1,0 +1,54 @@
+// Las cartas de un jugador. Una carta es un número del 1 (As) al 13 (K).
+var NOMBRES es ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
+
+exportar clase ManoBlackjack {
+    ManoBlackjack() {
+        esta.cartas es []
+        esta.robar()
+        esta.robar()
+    }
+
+    funcion robar() {
+        esta.cartas.agregar(Aleatorio.entre(1, 13))
+    }
+
+    // Pide cartas hasta tener al menos `minimo` puntos (así juega el crupier).
+    funcion robarHasta(minimo tipo numero) {
+        para (intento en rango(20)) {
+            si (esta.puntos() mayor_igual minimo) {
+                salir
+            }
+            esta.robar()
+        }
+    }
+
+    // J, Q y K valen 10. El As vale 11 mientras no te pases de 21.
+    funcion puntos() -> numero {
+        var total es 0
+        para (c en esta.cartas) {
+            total es total mas Mates.minimo(c, 10)
+        }
+        si (esta.cartas.tiene(1) y total menor_igual 11) {
+            total es total mas 10
+        }
+        devolver total
+    }
+
+    // 21 con las dos primeras cartas.
+    funcion esBlackjack() -> booleano {
+        devolver esta.cartas.longitud igual 2 y esta.puntos() igual 21
+    }
+
+    funcion primeraCarta() -> texto {
+        devolver NOMBRES[esta.cartas[0] menos 1]
+    }
+
+    // "A 10 (21)"
+    funcion ver() -> texto {
+        var nombres es []
+        para (c en esta.cartas) {
+            nombres.agregar(NOMBRES[c menos 1])
+        }
+        devolver nombres.unir(" ") mas " ({esta.puntos()})"
+    }
+}
