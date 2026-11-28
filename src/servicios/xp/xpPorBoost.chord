@@ -1,0 +1,15 @@
+// 25 XP una sola vez por boost (cada boost se reconoce por su fecha).
+importar { ServicioXP } desde "./ServicioXP"
+importar { XP_BOOST } desde "./reglasXP"
+
+exportar
+@asincrono
+funcion xpPorBoost(id tipo texto, fecha tipo texto) -> numero {
+    var servicio es nuevo ServicioXP(id)
+
+    si (servicio.perfil.boostDesde igual fecha) {
+        devolver 0
+    }
+    servicio.perfil.boostDesde es fecha
+    devolver servicio.añadirXP(XP_BOOST)
+}

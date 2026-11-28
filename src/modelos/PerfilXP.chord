@@ -1,0 +1,39 @@
+// Datos de XP de un usuario. xp, xpMensajesHoy y xpVozHoy van en UNIDADES (ver reglasXP).
+// Solo guarda estado; las reglas viven en servicios/xp.
+exportar clase PerfilXP {
+    PerfilXP(id) {
+        esta.id es id
+        esta.xp es 0
+        esta.dia es 0
+        esta.xpMensajesHoy es 0
+        esta.bonusHoy es falso
+        esta.xpVozHoy es 0
+        esta.invitacionesHoy es 0
+        esta.boostDesde es ""
+    }
+
+    // Reconstruye un perfil desde lo guardado en disco (objeto plano).
+    @fijar
+    funcion reconstruir(datos) {
+        var perfil es nuevo PerfilXP(datos.id)
+        perfil.xp es datos.xp
+        perfil.dia es datos.dia
+        perfil.xpMensajesHoy es datos.xpMensajesHoy
+        perfil.bonusHoy es datos.bonusHoy
+        perfil.xpVozHoy es datos.xpVozHoy
+        perfil.invitacionesHoy es datos.invitacionesHoy
+        perfil.boostDesde es datos.boostDesde
+        devolver perfil
+    }
+
+    // Pone a cero los contadores diarios si ha cambiado el día.
+    funcion renovarDia(hoy tipo numero) {
+        si (esta.dia no_igual hoy) {
+            esta.dia es hoy
+            esta.xpMensajesHoy es 0
+            esta.bonusHoy es falso
+            esta.xpVozHoy es 0
+            esta.invitacionesHoy es 0
+        }
+    }
+}

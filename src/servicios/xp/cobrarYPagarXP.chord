@@ -1,0 +1,18 @@
+// Dar o quitar XP enteros a un usuario (sorteos y apuestas).
+importar { ServicioXP } desde "./ServicioXP"
+
+// Devuelve las unidades que entraron (menos si se llega al tope de 100 XP).
+exportar
+@asincrono
+funcion xpAnadir(id tipo texto, xp tipo numero) -> numero {
+    var servicio es nuevo ServicioXP(id)
+    devolver servicio.añadirXP(xp)
+}
+
+// Devuelve falso si no hay saldo suficiente.
+exportar
+@asincrono
+funcion xpPagar(id tipo texto, xp tipo numero) -> booleano {
+    var servicio es nuevo ServicioXP(id)
+    devolver servicio.pagar(xp)
+}

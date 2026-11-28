@@ -1,0 +1,7 @@
+importar { xpPorMensaje } desde "../servicios/xp/xpPorMensaje"
+
+nuevo evento mensajeCreado {
+    si (no mensaje.autor.esBot) {
+        xpPorMensaje(mensaje.autor.id)
+    }
+}

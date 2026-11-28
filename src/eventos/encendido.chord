@@ -1,3 +1,6 @@
+importar { instalarEnganches } desde "../servicios/enganches/instalarEnganches"
+
 nuevo evento encendido {
     imprimir("[" mas usuario.nombre mas "] Bot Encendido")
+    instalarEnganches(cliente)
 }

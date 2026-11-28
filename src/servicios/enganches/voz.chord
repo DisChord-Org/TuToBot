@@ -1,0 +1,34 @@
+// Voz: quien está en una llamada gana XP cada minuto (ver xpPorMinutoVoz).
+// DisChord aún no tiene evento de voz: se engancha a mano en Seyfert con js().
+importar { xpPorMinutoVoz } desde "../xp/xpPorMinutoVoz"
+
+var enLlamada es nuevo Mapa()
+var relojInstalado es falso
+
+funcion alCambiarVoz(estado) {
+    var esBot es js("Boolean(estado.member && estado.member.user && estado.member.user.bot)")
+    si (esBot) {
+        devolver 0
+    }
+
+    si (estado.channelId) {
+        enLlamada.poner(estado.userId, verdadero)
+    } sino {
+        enLlamada.borrar(estado.userId)
+    }
+}
+
+@asincrono
+funcion cadaMinuto() {
+    para (id en enLlamada) {
+        xpPorMinutoVoz(id)
+    }
+}
+
+exportar funcion engancharVoz(cli) {
+    js("cli.events.values.VOICE_STATE_UPDATE = { data: { name: 'voiceStateUpdate' }, run: (estado) => alCambiarVoz(estado) }")
+    si (no relojInstalado) {
+        relojInstalado es verdadero
+        js("setInterval(() => cadaMinuto(), 60000)")
+    }
+}

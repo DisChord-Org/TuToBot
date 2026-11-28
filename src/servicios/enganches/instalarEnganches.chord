@@ -1,0 +1,12 @@
+// Se llama una vez al encender el bot (evento encendido).
+importar { engancharVoz } desde "./voz"
+importar { engancharBoost } desde "./boost"
+importar { recordarInvitaciones } desde "./invitaciones"
+
+exportar
+@asincrono
+funcion instalarEnganches(cli) {
+    engancharVoz(cli)
+    engancharBoost(cli)
+    recordarInvitaciones(cli)
+}

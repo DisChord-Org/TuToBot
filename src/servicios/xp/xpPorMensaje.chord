@@ -1,0 +1,28 @@
+// Cada mensaje suma 3 unidades (máx. 1 XP al día) y el primero del día da 1 XP extra.
+importar { ServicioXP } desde "./ServicioXP"
+importar { guardarPerfil } desde "./perfilesGuardados"
+importar { ESCALA, UNIDADES_MENSAJE, MAX_UNIDADES_MENSAJES_DIA, XP_BONUS_DIARIO } desde "./reglasXP"
+
+exportar
+@asincrono
+funcion xpPorMensaje(id tipo texto) -> numero {
+    var servicio es nuevo ServicioXP(id)
+    var perfil es servicio.perfil
+    var ganado es 0
+
+    si (no perfil.bonusHoy) {
+        perfil.bonusHoy es verdadero
+        ganado es servicio.sumar(XP_BONUS_DIARIO por ESCALA)
+    }
+
+    var libre es MAX_UNIDADES_MENSAJES_DIA menos perfil.xpMensajesHoy
+    var unidades es Mates.minimo(UNIDADES_MENSAJE, libre)
+    perfil.xpMensajesHoy es perfil.xpMensajesHoy mas unidades
+    ganado es ganado mas servicio.sumar(unidades)
+
+    // Solo se escribe en disco si algo cambió
+    si (ganado mayor 0 o unidades mayor 0) {
+        guardarPerfil(perfil)
+    }
+    devolver ganado
+}

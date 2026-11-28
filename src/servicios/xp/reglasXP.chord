@@ -1,0 +1,23 @@
+// Todas las reglas del XP en un solo sitio.
+// El XP se guarda en UNIDADES enteras: 1 XP = 75 unidades (75 = mcm de 25 y 15).
+// Así 1/25 de XP por mensaje son 3 unidades y 1/15 por minuto son 5, sin decimales.
+// Solo se divide entre 75 para MOSTRAR el XP.
+exportar var ESCALA es 75
+exportar var TOPE_XP es 100
+exportar var RUTA_XP es "datos/xp.json"
+
+// Mensajes: 3 unidades cada uno, máximo 1 XP al día, y 1 XP extra por el primero del día
+exportar var UNIDADES_MENSAJE es 3
+exportar var MAX_UNIDADES_MENSAJES_DIA es 1 por ESCALA
+exportar var XP_BONUS_DIARIO es 1
+
+// Voz: 5 unidades por minuto en llamada, máximo 2 XP al día
+exportar var UNIDADES_MINUTO_VOZ es 5
+exportar var MAX_UNIDADES_VOZ_DIA es 2 por ESCALA
+
+// Invitaciones: 5 XP cada una, máximo 1 al día
+exportar var XP_INVITACION es 5
+exportar var MAX_INVITACIONES_DIA es 1
+
+// Boost: 25 XP una sola vez
+exportar var XP_BOOST es 25

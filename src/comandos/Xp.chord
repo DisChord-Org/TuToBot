@@ -1,0 +1,28 @@
+importar { xpDecimal } desde "../servicios/xp/saldoXP"
+importar { TOPE_XP } desde "../servicios/xp/reglasXP"
+importar { barraNumerica } desde "../utilidades/barraDeProgreso"
+importar { formatearNumero } desde "../utilidades/formatearNumero"
+importar { formatearConPuntos } desde "../utilidades/formatearNumeroConPuntos"
+
+nuevo comando Xp {
+    descripcion "Consulta tu XP o el de otra persona"
+    opciones {
+        persona {
+            tipo "usuario"
+            descripcion "De quién quieres ver el XP"
+            requerido falso
+        }
+    }
+
+    var objetivo es usuario
+    si (persona no_igual indefinido) {
+        objetivo es persona
+    }
+
+    var actual es formatearNumero(xpDecimal(objetivo.id))
+    var barra es barraNumerica(TOPE_XP, actual)
+
+    enviar mensaje {
+        contenido "**{objetivo.nombre}**: {formatearConPuntos(actual)} / {TOPE_XP} XP" mas intro mas "`{barra.barra}` {formatearConPuntos(barra.progreso)}%"
+    }
+}

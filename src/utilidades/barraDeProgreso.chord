@@ -1,0 +1,19 @@
+importar { formatearNumero } desde "./formatearNumero.chord"
+
+exportar funcion barraNumerica(total tipo numero, actual tipo numero) {
+    var largo es 40 menos (("{total}".longitud mas "{actual}".longitud) entre 2)
+    var resultado es { progreso 100 }
+
+    si (actual mayor_igual total) {
+        resultado.barra es "█".repetir(Mates.truncar(largo))
+        devolver resultado
+    }
+
+    var porcentaje es Mates.minimo(100, (actual entre total) por 100)
+    var llenos es Mates.redondearAbajo((porcentaje entre 100) por largo)
+
+    resultado.progreso es formatearNumero(porcentaje)
+    resultado.barra es "█".repetir(llenos) mas "▒".repetir(Mates.truncar(largo menos llenos))
+
+	devolver resultado
+}

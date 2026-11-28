@@ -1,0 +1,28 @@
+// Lee y guarda los perfiles de XP en el archivo datos/xp.json.
+importar { cargar, obtener, establecer } desde "lib:bdlocal"
+importar { PerfilXP } desde "../../modelos/PerfilXP"
+importar { RUTA_XP } desde "./reglasXP"
+
+cargar(RUTA_XP)
+
+// Número del día de hoy (cambia cada 24 horas).
+funcion diaActual() -> numero {
+    devolver Mates.redondearAbajo(Fecha.ahora() entre 86400000)
+}
+
+// Devuelve el perfil del usuario con los contadores de hoy al día.
+exportar funcion leerPerfil(id tipo texto) {
+    var perfil es nuevo PerfilXP(id)
+    var datos es obtener(RUTA_XP, "usuarios." mas id)
+    si (datos no_igual indefinido) {
+        perfil es PerfilXP.reconstruir(datos)
+    }
+    perfil.renovarDia(diaActual())
+    devolver perfil
+}
+
+exportar
+@asincrono
+funcion guardarPerfil(perfil) {
+    establecer(RUTA_XP, "usuarios." mas perfil.id, perfil)
+}

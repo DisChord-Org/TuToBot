@@ -1,0 +1,21 @@
+// Consultar el saldo de XP de un usuario.
+importar { ServicioXP } desde "./ServicioXP"
+importar { ESCALA } desde "./reglasXP"
+importar { formatearConPuntos } desde "../../utilidades/formatearNumeroConPuntos"
+
+// Unidades a texto: 3100 -> "41,33"
+exportar funcion verXP(unidades tipo numero) -> texto {
+    devolver formatearConPuntos(unidades entre ESCALA)
+}
+
+// Saldo listo para mostrar: "41,33"
+exportar funcion xpSaldo(id tipo texto) -> texto {
+    var servicio es nuevo ServicioXP(id)
+    devolver verXP(servicio.xp())
+}
+
+// Saldo como número (para barras y porcentajes): 41.3333...
+exportar funcion xpDecimal(id tipo texto) -> numero {
+    var servicio es nuevo ServicioXP(id)
+    devolver servicio.xp() entre ESCALA
+}

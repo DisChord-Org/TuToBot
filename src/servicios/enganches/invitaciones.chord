@@ -1,0 +1,46 @@
+// Recuerda cuántas veces se ha usado cada invitación de cada servidor.
+// Al entrar alguien, la invitación cuyo uso ha subido es la que usó.
+var usosInvitaciones es nuevo Mapa()
+
+@asincrono
+funcion leerInvitaciones(cli, servidorId) {
+    devolver js("cli.proxy.guilds(servidorId).invites.get().catch(() => [])")
+}
+
+@asincrono
+funcion leerServidores(cli) {
+    devolver js("cli.proxy.users('@me').guilds.get().catch(() => [])")
+}
+
+// Se llama al encender el bot para partir de los usos actuales.
+exportar
+@asincrono
+funcion recordarInvitaciones(cli) {
+    var servidores es leerServidores(cli)
+    para (servidor en servidores) {
+        var lista es leerInvitaciones(cli, servidor.id)
+        para (invitacion en lista) {
+            usosInvitaciones.poner(invitacion.code, invitacion.uses)
+        }
+    }
+}
+
+// Devuelve el id de quien invitó al miembro, o "" si no se sabe.
+exportar
+@asincrono
+funcion buscarInvitador(cli, miembro) -> texto {
+    var lista es leerInvitaciones(cli, miembro.guildId)
+    var invitador es ""
+
+    para (invitacion en lista) {
+        var antes es usosInvitaciones.obtener(invitacion.code)
+        si (antes igual indefinido) {
+            antes es 0
+        }
+        si (invitacion.uses mayor antes y invitacion.inviter) {
+            invitador es invitacion.inviter.id
+        }
+        usosInvitaciones.poner(invitacion.code, invitacion.uses)
+    }
+    devolver invitador
+}

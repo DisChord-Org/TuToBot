@@ -1,0 +1,16 @@
+// 5 XP por invitar a alguien, máximo 1 invitación al día.
+importar { ServicioXP } desde "./ServicioXP"
+importar { XP_INVITACION, MAX_INVITACIONES_DIA } desde "./reglasXP"
+
+exportar
+@asincrono
+funcion xpPorInvitacion(id tipo texto) -> numero {
+    var servicio es nuevo ServicioXP(id)
+    var perfil es servicio.perfil
+
+    si (perfil.invitacionesHoy mayor_igual MAX_INVITACIONES_DIA) {
+        devolver 0
+    }
+    perfil.invitacionesHoy es perfil.invitacionesHoy mas 1
+    devolver servicio.añadirXP(XP_INVITACION)
+}

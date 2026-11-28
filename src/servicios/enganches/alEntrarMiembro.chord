@@ -1,0 +1,12 @@
+// Da el XP de invitación a quien invitó al nuevo miembro (nunca a uno mismo).
+importar { buscarInvitador } desde "./invitaciones"
+importar { xpPorInvitacion } desde "../xp/xpPorInvitacion"
+
+exportar
+@asincrono
+funcion alEntrarMiembro(cli, miembro) {
+    var invitador es buscarInvitador(cli, miembro)
+    si (invitador no_igual "" y invitador no_igual miembro.id) {
+        xpPorInvitacion(invitador)
+    }
+}

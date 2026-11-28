@@ -1,0 +1,22 @@
+// Cada minuto en llamada suma 5 unidades (máx. 2 XP al día).
+importar { ServicioXP } desde "./ServicioXP"
+importar { guardarPerfil } desde "./perfilesGuardados"
+importar { UNIDADES_MINUTO_VOZ, MAX_UNIDADES_VOZ_DIA } desde "./reglasXP"
+
+exportar
+@asincrono
+funcion xpPorMinutoVoz(id tipo texto) -> numero {
+    var servicio es nuevo ServicioXP(id)
+    var perfil es servicio.perfil
+
+    var libre es MAX_UNIDADES_VOZ_DIA menos perfil.xpVozHoy
+    var unidades es Mates.minimo(UNIDADES_MINUTO_VOZ, libre)
+    si (unidades menor_igual 0) {
+        devolver 0
+    }
+
+    perfil.xpVozHoy es perfil.xpVozHoy mas unidades
+    var ganado es servicio.sumar(unidades)
+    guardarPerfil(perfil)
+    devolver ganado
+}

@@ -1,0 +1,16 @@
+importar { formatearNumero } desde "./formatearNumero.chord"
+
+// formato: 12345.5 -> "12.345,5"
+exportar funcion formatearConPuntos(valor) -> texto {
+    si ("{valor}" igual "") {
+        devolver ""
+    }
+	
+    var numero es Numero.aDecimal("{valor}")
+
+	si (Numero.esNaN(numero)) {
+        devolver ""
+    }
+	
+    devolver formatearNumero(numero).aLocal("es-ES")
+}

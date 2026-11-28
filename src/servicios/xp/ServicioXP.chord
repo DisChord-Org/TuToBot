@@ -1,0 +1,48 @@
+// El XP de UN usuario: nuevo ServicioXP("id"). Aquí se aplica el tope de 100 XP.
+importar { leerPerfil, guardarPerfil } desde "./perfilesGuardados"
+importar { ESCALA, TOPE_XP } desde "./reglasXP"
+
+exportar clase ServicioXP {
+    ServicioXP(id) {
+        esta.perfil es leerPerfil(id)
+    }
+
+    // Saldo en unidades.
+    funcion xp() {
+        devolver esta.perfil.xp
+    }
+
+    @asincrono
+    funcion guardar() {
+        guardarPerfil(esta.perfil)
+    }
+
+    // Suma unidades sin pasar del tope y devuelve las que realmente entraron.
+    // No guarda: quien la llama guarda una sola vez al terminar.
+    funcion sumar(unidades tipo numero) -> numero {
+        var total es Mates.minimo(TOPE_XP por ESCALA, esta.perfil.xp mas unidades)
+        var añadido es total menos esta.perfil.xp
+        esta.perfil.xp es total
+        devolver añadido
+    }
+
+    // Suma XP enteros (recortado en el tope) y guarda.
+    @asincrono
+    funcion añadirXP(xp tipo numero) -> numero {
+        var añadido es esta.sumar(xp por ESCALA)
+        esta.guardar()
+        devolver añadido
+    }
+
+    // Resta XP enteros. Devuelve falso si no hay saldo suficiente.
+    @asincrono
+    funcion pagar(xp tipo numero) -> booleano {
+        var coste es xp por ESCALA
+        si (esta.perfil.xp menor coste) {
+            devolver falso
+        }
+        esta.perfil.xp es esta.perfil.xp menos coste
+        esta.guardar()
+        devolver verdadero
+    }
+}

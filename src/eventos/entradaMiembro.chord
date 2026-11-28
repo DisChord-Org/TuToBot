@@ -1,4 +1,8 @@
+importar { alEntrarMiembro } desde "../servicios/enganches/alEntrarMiembro"
+
 nuevo evento entradaMiembro {
+    alEntrarMiembro(cliente, miembro)
+
     enviar mensaje {
         canal "1031289466708561931"
         contenido "¡<@" mas miembro.id mas "> se ha dejado caer en el servidor! ╰(*°▽°*)╯"
