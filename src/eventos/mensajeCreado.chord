@@ -1,7 +1,9 @@
 importar { xpPorMensaje } desde "../servicios/xp/xpPorMensaje"
+importar { alianzaPorMensaje } desde "../servicios/alianzas/alianzaPorMensaje"
 
 nuevo evento mensajeCreado {
     si (no mensaje.autor.esBot) {
         xpPorMensaje(mensaje.autor.id)
+        alianzaPorMensaje(cliente, mensaje.canalId, mensaje.miembro, mensaje.autor.id)
     }
 }

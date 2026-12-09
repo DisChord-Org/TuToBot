@@ -1,0 +1,24 @@
+// El estado de todo el staff, en mensajes de 8 personas para no pasar el límite de Discord.
+importar { leerPerfil } desde "./perfilesAlianzas"
+importar { listarStaff } desde "./listarStaff"
+importar { lineaEstado } desde "./textosAlianzas"
+
+exportar
+@asincrono
+funcion resumenAlianzas(cli) {
+    var staff es listarStaff(cli)
+    var mensajes es []
+    var lineas es []
+
+    para (persona en staff) {
+        lineas.agregar(lineaEstado(persona.nombre, leerPerfil(persona.id)))
+        si (lineas.longitud igual 8) {
+            mensajes.agregar(lineas.unir(intro mas intro))
+            lineas es []
+        }
+    }
+    si (lineas.longitud mayor 0) {
+        mensajes.agregar(lineas.unir(intro mas intro))
+    }
+    devolver mensajes
+}

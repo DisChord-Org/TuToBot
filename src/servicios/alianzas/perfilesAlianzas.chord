@@ -1,0 +1,25 @@
+// Lee y guarda los perfiles de alianzas en el archivo datos/alianzas.json.
+importar { cargar, obtener, establecer } desde "lib:bdlocal"
+importar { PerfilAlianzas } desde "../../modelos/PerfilAlianzas"
+importar { RUTA_ALIANZAS } desde "./reglasAlianzas"
+importar { semanaActual } desde "./semanaActual"
+
+cargar(RUTA_ALIANZAS)
+
+// Devuelve el perfil del staff con la semana ya renovada.
+exportar funcion leerPerfil(id tipo texto) {
+    var hoy es semanaActual()
+    var perfil es nuevo PerfilAlianzas(id, hoy)
+    var datos es obtener(RUTA_ALIANZAS, "usuarios." mas id)
+    si (datos no_igual indefinido) {
+        perfil es PerfilAlianzas.reconstruir(datos)
+    }
+    perfil.renovarSemana(hoy)
+    devolver perfil
+}
+
+exportar
+@asincrono
+funcion guardarPerfil(perfil) {
+    establecer(RUTA_ALIANZAS, "usuarios." mas perfil.id, perfil)
+}

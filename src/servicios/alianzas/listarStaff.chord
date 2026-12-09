@@ -1,0 +1,9 @@
+// Todos los miembros con el rol de staff: lista de { id, nombre }.
+// Hace falta el intent privilegiado de miembros activado en el portal de Discord.
+importar { CANAL_ALIANZAS, ROL_STAFF } desde "./reglasAlianzas"
+
+exportar
+@asincrono
+funcion listarStaff(cli) {
+    devolver js("cli.channels.fetch(CANAL_ALIANZAS).then(c => cli.members.list(c.guildId, { limit: 1000 })).then(todos => todos.filter(m => !m.user.bot && m.roles.keys.includes(ROL_STAFF)).map(m => ({ id: m.id, nombre: m.user.username })))")
+}

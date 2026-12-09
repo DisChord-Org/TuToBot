@@ -1,0 +1,15 @@
+// Última semana que ya se cerró (para no repetir avisos al reiniciar el bot).
+importar { cargar, obtener, establecer } desde "lib:bdlocal"
+importar { RUTA_ALIANZAS } desde "./reglasAlianzas"
+
+cargar(RUTA_ALIANZAS)
+
+exportar funcion ultimaSemanaCerrada() {
+    devolver obtener(RUTA_ALIANZAS, "ultimaSemana")
+}
+
+exportar
+@asincrono
+funcion guardarUltimaSemana(semana tipo numero) {
+    establecer(RUTA_ALIANZAS, "ultimaSemana", semana)
+}

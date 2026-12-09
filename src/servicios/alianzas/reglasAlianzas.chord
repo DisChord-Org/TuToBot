@@ -1,0 +1,14 @@
+// Todas las reglas de las alianzas en un solo sitio.
+exportar var CANAL_ALIANZAS es "1065016292836393050"
+exportar var ROL_STAFF es "1055967318485762140"
+exportar var ID_ADMIN es "760769497358794783"
+exportar var RUTA_ALIANZAS es "datos/alianzas.json"
+
+// Cada staff debe hacer exactamente 2 alianzas por semana (de lunes a domingo, hora UTC).
+exportar var ALIANZAS_POR_SEMANA es 2
+
+// Con tantas alianzas atrasadas, el bot avisa al admin por MD.
+exportar var UMBRAL_AVISO es 6
+
+// Cada cuántos milisegundos se comprueba si ha empezado una semana nueva (1 hora).
+exportar var COMPROBAR_SEMANA_CADA es 3600000

@@ -1,0 +1,7 @@
+// ¿Este miembro del servidor tiene el rol de staff?
+// DisChord aún no expone los roles de un miembro: se leen con js().
+importar { ROL_STAFF } desde "./reglasAlianzas"
+
+exportar funcion esStaffAlianzas(persona) -> booleano {
+    devolver js("Boolean(persona && persona.roles && persona.roles.keys.includes(ROL_STAFF))")
+}

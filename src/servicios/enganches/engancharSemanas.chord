@@ -1,0 +1,15 @@
+// Semanas de alianzas: cierra la semana al encender el bot y luego comprueba cada hora si ha cambiado.
+// Se usa js() porque el temporizador no puede llamar a funciones asíncronas de DisChord;
+// el catch evita que un fallo (p. ej. sin permiso de miembros) tumbe el bot.
+importar { cerrarSemana } desde "../alianzas/cerrarSemana"
+importar { COMPROBAR_SEMANA_CADA } desde "../alianzas/reglasAlianzas"
+
+var relojInstalado es falso
+
+exportar funcion engancharSemanas(cli) {
+    si (relojInstalado) {
+        devolver 0
+    }
+    relojInstalado es verdadero
+    js("const cerrar = () => cerrarSemana(cli).catch(() => null); cerrar(); setInterval(cerrar, COMPROBAR_SEMANA_CADA)")
+}

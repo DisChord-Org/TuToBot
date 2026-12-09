@@ -1,0 +1,20 @@
+importar { esStaffAlianzas } desde "../servicios/alianzas/esStaffAlianzas"
+importar { resumenAlianzas } desde "../servicios/alianzas/resumenAlianzas"
+
+nuevo comando Alianzas {
+    descripcion "Staff: estado de las alianzas de la semana"
+    ignorar "Slashs"
+
+    si (esStaffAlianzas(js("contexto.member"))) {
+        var mensajes es resumenAlianzas(cliente)
+        para (texto en mensajes) {
+            enviar mensaje {
+                contenido texto
+            }
+        }
+    } sino {
+        enviar mensaje {
+            contenido "Este comando es solo para el staff."
+        }
+    }
+}

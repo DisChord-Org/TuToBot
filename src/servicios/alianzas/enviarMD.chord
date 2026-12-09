@@ -1,0 +1,7 @@
+// Escribe un MD. Si el usuario los tiene cerrados, no pasa nada: simplemente no se envía.
+// DisChord no tiene try/catch, así que el error se ignora con js().
+exportar
+@asincrono
+funcion enviarMD(cli, id tipo texto, texto tipo texto) {
+    js("cli.users.write(id, { content: texto }).catch(() => null)")
+}

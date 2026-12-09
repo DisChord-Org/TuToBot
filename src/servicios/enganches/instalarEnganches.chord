@@ -2,6 +2,7 @@
 importar { engancharVoz } desde "./voz"
 importar { engancharBoost } desde "./boost"
 importar { recordarInvitaciones } desde "./invitaciones"
+importar { engancharSemanas } desde "./engancharSemanas"
 
 exportar
 @asincrono
@@ -9,4 +10,5 @@ funcion instalarEnganches(cli) {
     engancharVoz(cli)
     engancharBoost(cli)
     recordarInvitaciones(cli)
+    engancharSemanas(cli)
 }

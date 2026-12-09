@@ -1,0 +1,19 @@
+// Un staff ha publicado una alianza: se anota y se le avisa por MD.
+// Primero se guardan los datos; si el MD falla, el registro se mantiene.
+importar { leerPerfil, guardarPerfil } desde "./perfilesAlianzas"
+importar { enviarMD } desde "./enviarMD"
+importar { textoAlianzaRegistrada, textoAlianzaDeMas } desde "./textosAlianzas"
+
+exportar
+@asincrono
+funcion registrarAlianza(cli, id tipo texto) {
+    var perfil es leerPerfil(id)
+
+    si (no perfil.registrar()) {
+        enviarMD(cli, id, textoAlianzaDeMas())
+        devolver 0
+    }
+
+    guardarPerfil(perfil)
+    enviarMD(cli, id, textoAlianzaRegistrada(perfil))
+}

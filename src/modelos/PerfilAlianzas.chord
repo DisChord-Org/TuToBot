@@ -1,0 +1,52 @@
+// Alianzas de un staff. `pendientes` es todo lo que debe: la cuota de esta semana
+// más lo atrasado de semanas anteriores. Solo guarda estado; las reglas viven en servicios/alianzas.
+importar { ALIANZAS_POR_SEMANA } desde "../servicios/alianzas/reglasAlianzas"
+
+exportar clase PerfilAlianzas {
+    PerfilAlianzas(id, semana) {
+        esta.id es id
+        esta.semana es semana
+        esta.pendientes es ALIANZAS_POR_SEMANA
+        esta.hechas es 0
+        esta.avisado es falso
+    }
+
+    // Reconstruye un perfil desde lo guardado en disco (objeto plano).
+    @fijar
+    funcion reconstruir(datos) {
+        var perfil es nuevo PerfilAlianzas(datos.id, datos.semana)
+        perfil.pendientes es datos.pendientes
+        perfil.hechas es datos.hechas
+        perfil.avisado es datos.avisado
+        devolver perfil
+    }
+
+    // Cada semana que pasa suma la cuota a lo pendiente y reinicia las hechas.
+    funcion renovarSemana(hoy tipo numero) {
+        si (esta.semana menor hoy) {
+            esta.pendientes es esta.pendientes mas ((hoy menos esta.semana) por ALIANZAS_POR_SEMANA)
+            esta.hechas es 0
+            esta.semana es hoy
+        }
+    }
+
+    // Anota una alianza. Si ya no debe ninguna, no cuenta ("ni más ni menos").
+    funcion registrar() -> booleano {
+        si (esta.pendientes igual 0) {
+            devolver falso
+        }
+        esta.pendientes es esta.pendientes menos 1
+        esta.hechas es esta.hechas mas 1
+        devolver verdadero
+    }
+
+    // Lo que le falta para cumplir esta semana.
+    funcion restantesSemana() -> numero {
+        devolver Mates.maximo(0, ALIANZAS_POR_SEMANA menos esta.hechas)
+    }
+
+    // Lo que debe de semanas anteriores.
+    funcion atrasadas() -> numero {
+        devolver esta.pendientes menos esta.restantesSemana()
+    }
+}

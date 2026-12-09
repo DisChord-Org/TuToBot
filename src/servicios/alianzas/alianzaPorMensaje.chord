@@ -1,0 +1,12 @@
+// Cada mensaje de un staff en el canal de alianzas cuenta como una alianza.
+importar { CANAL_ALIANZAS } desde "./reglasAlianzas"
+importar { esStaffAlianzas } desde "./esStaffAlianzas"
+importar { registrarAlianza } desde "./registrarAlianza"
+
+exportar
+@asincrono
+funcion alianzaPorMensaje(cli, canalId tipo texto, persona, id tipo texto) {
+    si (canalId igual CANAL_ALIANZAS y esStaffAlianzas(persona)) {
+        registrarAlianza(cli, id)
+    }
+}

@@ -1,0 +1,45 @@
+// Al empezar una semana nueva: apunta lo atrasado de todo el staff, les avisa por MD
+// y, si alguien acumula demasiado, avisa al admin (una sola vez hasta que se ponga al día).
+importar { UMBRAL_AVISO, ID_ADMIN } desde "./reglasAlianzas"
+importar { leerPerfil, guardarPerfil } desde "./perfilesAlianzas"
+importar { semanaActual } desde "./semanaActual"
+importar { ultimaSemanaCerrada, guardarUltimaSemana } desde "./semanaCerrada"
+importar { listarStaff } desde "./listarStaff"
+importar { enviarMD } desde "./enviarMD"
+importar { textoSemanaCerrada, textoAvisoAdmin } desde "./textosAlianzas"
+
+@asincrono
+funcion cerrarPerfil(cli, id tipo texto) {
+    var perfil es leerPerfil(id)
+    var muyAtrasado es perfil.atrasadas() mayor_igual UMBRAL_AVISO
+    var avisarAdmin es muyAtrasado y no perfil.avisado
+    perfil.avisado es muyAtrasado
+
+    // Primero se guardan los datos y después se avisa por MD
+    guardarPerfil(perfil)
+
+    si (perfil.atrasadas() mayor 0) {
+        enviarMD(cli, id, textoSemanaCerrada(perfil))
+    }
+    si (avisarAdmin) {
+        enviarMD(cli, ID_ADMIN, textoAvisoAdmin(id, perfil))
+    }
+}
+
+exportar
+@asincrono
+funcion cerrarSemana(cli) {
+    var hoy es semanaActual()
+    var ultima es ultimaSemanaCerrada()
+
+    si (ultima mayor_igual hoy) {
+        devolver 0
+    }
+    // Se apunta antes de avisar: si el bot se reinicia, no repite los MD.
+    guardarUltimaSemana(hoy)
+
+    var staff es listarStaff(cli)
+    para (persona en staff) {
+        cerrarPerfil(cli, persona.id)
+    }
+}

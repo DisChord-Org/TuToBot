@@ -1,0 +1,42 @@
+// Los mensajes que envía el bot sobre las alianzas.
+importar { ALIANZAS_POR_SEMANA } desde "./reglasAlianzas"
+importar { barraNumerica } desde "../../utilidades/barraDeProgreso"
+
+// Lo que le falta esta semana y, si lo hay, lo que arrastra de antes.
+funcion situacion(perfil) -> texto {
+    var texto es "Has completado las alianzas de esta semana."
+    si (perfil.restantesSemana() mayor 0) {
+        texto es "Te quedan {perfil.restantesSemana()} alianza(s) por hacer esta semana."
+    }
+    si (perfil.atrasadas() mayor 0) {
+        texto es "{texto}" mas intro mas "`⚠️` Vas atrasado: debes {perfil.atrasadas()} alianza(s) de semanas anteriores."
+    }
+    devolver texto
+}
+
+exportar funcion textoAlianzaRegistrada(perfil) -> texto {
+    devolver "`✅` Alianza registrada." mas intro mas situacion(perfil)
+}
+
+exportar funcion textoAlianzaDeMas() -> texto {
+    devolver "Ya has cumplido todas tus alianzas, esta no cuenta."
+}
+
+exportar funcion textoSemanaCerrada(perfil) -> texto {
+    devolver "`📅` Ha empezado una semana nueva." mas intro mas situacion(perfil)
+}
+
+exportar funcion textoAvisoAdmin(id tipo texto, perfil) -> texto {
+    devolver "`⚠️` <@{id}> acumula {perfil.atrasadas()} alianzas atrasadas. Llámale la atención."
+}
+
+// Una línea del comando /alianzas: nombre, barra de la semana y lo atrasado.
+exportar funcion lineaEstado(nombre tipo texto, perfil) -> texto {
+    var hechas es Mates.minimo(perfil.hechas, ALIANZAS_POR_SEMANA)
+    var barra es barraNumerica(ALIANZAS_POR_SEMANA, hechas)
+    var linea es "**{nombre}** {hechas}/{ALIANZAS_POR_SEMANA}" mas intro mas "`{barra.barra}` {barra.progreso}%"
+    si (perfil.atrasadas() mayor 0) {
+        linea es "{linea} · `⚠️` atrasadas: {perfil.atrasadas()}"
+    }
+    devolver linea
+}

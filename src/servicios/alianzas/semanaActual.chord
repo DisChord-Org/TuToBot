@@ -1,0 +1,6 @@
+// Número de la semana actual (cambia cada lunes a las 00:00 UTC).
+// El día 0 de la época fue jueves: sumando 3 días las semanas empiezan en lunes.
+exportar funcion semanaActual() -> numero {
+    var dias es Mates.redondearAbajo(Fecha.ahora() entre 86400000)
+    devolver Mates.redondearAbajo((dias mas 3) entre 7)
+}
