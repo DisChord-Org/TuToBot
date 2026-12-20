@@ -1,0 +1,41 @@
+importar { ent } desde "lib:ent"
+importar { obtener } desde "lib:internet"
+importar { formatearConPuntos } desde "../utilidades/formatearNumeroConPuntos"
+
+@asincrono
+funcion consultarCuenta(id tipo texto) {
+    var opciones es {
+        cabeceras {
+            Authorization "Bearer {ent.TBC_KEY}"
+        }
+    }
+	
+    devolver obtener("https://theindiebrand.es/api/tbc/users/{id}", opciones)
+}
+
+nuevo comando Cuenta {
+    descripcion "Observa los TBC de tu cuenta de TIB"
+    integraciones [ "Servidor" ]
+    contextos [ "Servidor" ]
+    alias ["tbc", "balance", "cuenta"]
+
+    var respuesta es consultarCuenta(usuario.id)
+
+    si (no respuesta.ok) {
+        enviar mensaje {
+            contenido "No pude consultar tu cuenta (estado {respuesta.estado}). Prueba más tarde."
+        }
+    } sino {
+        var balance es respuesta.datos.balance
+
+        si (balance igual indefinido) {
+            enviar mensaje {
+                contenido "La API no devolvió ningún balance para tu cuenta."
+            }
+        } sino {
+            enviar mensaje {
+                contenido "**{usuario.nombre}**: tienes {formatearConPuntos(balance)} TBC"
+            }
+        }
+    }
+}
