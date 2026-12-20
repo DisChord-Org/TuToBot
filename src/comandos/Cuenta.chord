@@ -6,7 +6,7 @@ importar { formatearConPuntos } desde "../utilidades/formatearNumeroConPuntos"
 funcion consultarCuenta(id tipo texto) {
     var opciones es {
         cabeceras {
-            Authorization "Bearer {ent.TBC_KEY}"
+            Authorization "Bearer {ent.TBC_API}"
         }
     }
 	
