@@ -1,40 +1,41 @@
-importar { ent } desde "lib:ent"
-importar { obtener } desde "lib:internet"
+importar { consultarSaldo, consultarNivel } desde "../servicios/tbc/consultarTbc"
+importar { textoNivel } desde "../servicios/tbc/textoNivel"
 importar { formatearConPuntos } desde "../utilidades/formatearNumeroConPuntos"
 
-@asincrono
-funcion consultarCuenta(id tipo texto) {
-    var opciones es {
-        cabeceras {
-            Authorization "Bearer {ent.TBC_API}"
-        }
-    }
-	
-    devolver obtener("https://theindiebrand.es/api/tbc/users/{id}", opciones)
-}
-
 nuevo comando Cuenta {
-    descripcion "Observa los TBC de tu cuenta de TIB"
+    descripcion "Observa los TBC y el nivel de tu cuenta de TIB"
     integraciones [ "Servidor" ]
     contextos [ "Servidor" ]
     alias ["tbc", "balance", "cuenta"]
 
-    var respuesta es consultarCuenta(usuario.id)
+    var saldo es consultarSaldo(usuario.id)
 
-    si (no respuesta.ok) {
+    si (no saldo.ok) {
         enviar mensaje {
-            contenido "No pude consultar tu cuenta (estado {respuesta.estado}). Prueba más tarde."
+            contenido "No pude consultar tu cuenta (estado {saldo.estado}). Prueba más tarde."
+        }
+    } ademas si (saldo.datos.balance igual indefinido) {
+        enviar mensaje {
+            contenido "La API no devolvió ningún balance para tu cuenta."
         }
     } sino {
-        var balance es respuesta.datos.balance
+        var tbc es "**{formatearConPuntos(saldo.datos.balance)} TBC**"
+        var nivel es consultarNivel(usuario.id)
 
-        si (balance igual indefinido) {
+        si (nivel.ok) {
             enviar mensaje {
-                contenido "La API no devolvió ningún balance para tu cuenta."
+                embed {
+                    titulo usuario.nombre
+                    descripcion tbc mas intro mas intro mas textoNivel(nivel.datos)
+                    cartel nivel.datos.badge.image
+                }
             }
         } sino {
             enviar mensaje {
-                contenido "**{usuario.nombre}**: tienes {formatearConPuntos(balance)} TBC"
+                embed {
+                    titulo usuario.nombre
+                    descripcion tbc mas intro mas intro mas "No pude consultar tu nivel (estado {nivel.estado})."
+                }
             }
         }
     }

@@ -1,0 +1,26 @@
+// Preguntas a la API de TBC de The Indie Brand (docs: theindiebrand.es/docs).
+importar { ent } desde "lib:ent"
+importar { obtener } desde "lib:internet"
+
+@asincrono
+funcion consultar(ruta tipo texto) {
+    var opciones es {
+        cabeceras {
+            Authorization "Bearer {ent.TBC_API}"
+        }
+    }
+
+    devolver obtener("https://theindiebrand.es/api/tbc/users/{ruta}", opciones)
+}
+
+exportar
+@asincrono
+funcion consultarSaldo(id tipo texto) {
+    devolver consultar(id)
+}
+
+exportar
+@asincrono
+funcion consultarNivel(id tipo texto) {
+    devolver consultar("{id}/level")
+}

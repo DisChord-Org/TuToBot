@@ -1,0 +1,17 @@
+// El nivel de la comunidad con su barra de progreso hasta el siguiente.
+importar { barraNumerica } desde "../../utilidades/barraDeProgreso"
+importar { formatearConPuntos } desde "../../utilidades/formatearNumeroConPuntos"
+
+exportar funcion textoNivel(nivel) -> texto {
+    var titulo es "Nivel {nivel.level} · {nivel.name}"
+
+    // En el último nivel no hay siguiente: la barra sale llena
+    si (nivel.nextXp igual indefinido) {
+        var llena es barraNumerica(1, 1)
+        devolver titulo mas intro mas "`{llena.barra}`" mas intro mas "{formatearConPuntos(nivel.xp)} XP (nivel máximo)"
+    }
+
+    var barra es barraNumerica(nivel.nextXp menos nivel.levelXp, nivel.xp menos nivel.levelXp)
+
+    devolver titulo mas intro mas "`{barra.barra}` {formatearConPuntos(barra.progreso)}%" mas intro mas "{formatearConPuntos(nivel.xp)} / {formatearConPuntos(nivel.nextXp)} XP"
+}
