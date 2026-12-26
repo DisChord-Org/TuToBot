@@ -49,6 +49,10 @@ exportar
 @asincrono
 funcion revisarInvitados(cli) {
     var pendientes es obtener(RUTA_RECOMPENSAS, "invitados")
+    // Sin invitaciones apuntadas todavía no hay nada que revisar
+    si (pendientes igual indefinido) {
+        devolver 0
+    }
     para (invitado en pendientes) {
         revisar(cli, invitado)
     }
