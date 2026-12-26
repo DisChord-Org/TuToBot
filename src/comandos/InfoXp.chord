@@ -1,0 +1,24 @@
+importar { ESCALA, TOPE_XP, UNIDADES_MENSAJE, MAX_UNIDADES_MENSAJES_DIA, XP_BONUS_DIARIO, UNIDADES_MINUTO_VOZ, MAX_UNIDADES_VOZ_DIA, XP_INVITACION, XP_BOOST } desde "../servicios/xp/reglasXP"
+
+nuevo comando InfoXp {
+    descripcion "Cómo se gana el XP del bot"
+
+    var lineas es [
+        "El XP del bot sirve para sorteos y blackjack. Máximo: **{TOPE_XP} XP**.",
+        "",
+        "• Mensajes: 1/{ESCALA entre UNIDADES_MENSAJE} XP cada uno, hasta {MAX_UNIDADES_MENSAJES_DIA entre ESCALA} al día",
+        "• Primer mensaje del día: {XP_BONUS_DIARIO} XP",
+        "• Llamada: 1/{ESCALA entre UNIDADES_MINUTO_VOZ} XP por minuto, hasta {MAX_UNIDADES_VOZ_DIA entre ESCALA} al día",
+        "• Invitar a alguien: {XP_INVITACION} XP, una vez al día",
+        "• Boost: {XP_BOOST} XP",
+        "",
+        "Mira tu saldo con `/xp`."
+    ]
+
+    enviar mensaje {
+        embed {
+            titulo "XP del bot"
+            descripcion lineas.unir(intro)
+        }
+    }
+}

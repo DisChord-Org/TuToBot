@@ -1,3 +1,4 @@
+importar { esMencion } desde "../servicios/info/esMencion"
 importar { bumpPorMensaje } desde "../servicios/recompensas/bumpPorMensaje"
 importar { xpPorMensaje } desde "../servicios/xp/xpPorMensaje"
 importar { alianzaPorMensaje } desde "../servicios/alianzas/alianzaPorMensaje"
@@ -7,6 +8,12 @@ nuevo evento mensajeCreado {
     bumpPorMensaje(cliente, mensaje)
 
     si (no mensaje.autor.esBot) {
+        si (esMencion(cliente, mensaje.contenido)) {
+            enviar mensaje {
+                contenido "¡Hola! Usa `/help` o `!help` para ver qué puedo hacer."
+            }
+        }
+
         xpPorMensaje(mensaje.autor.id)
         alianzaPorMensaje(cliente, mensaje.canalId, mensaje.miembro, mensaje.autor.id)
     }

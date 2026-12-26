@@ -1,0 +1,19 @@
+nuevo comando InfoTib {
+    descripcion "Qué son los TBC y el nivel de The Indie Brand"
+
+    var lineas es [
+        "**TBC** son las monedas de The Indie Brand (1 TBC = 0,01 €).",
+        "El **nivel** es común a todos los servicios de TIB y sube con XP.",
+        "",
+        "• `/cuenta` (o `!tbc`): tu saldo y tu nivel",
+        "• `/premios`: cómo ganar XP y TBC aquí",
+        "• Más información: https://theindiebrand.es"
+    ]
+
+    enviar mensaje {
+        embed {
+            titulo "The Indie Brand"
+            descripcion lineas.unir(intro)
+        }
+    }
+}

@@ -1,0 +1,22 @@
+importar { tablaPremios } desde "../servicios/info/tablaPremios"
+importar { DIAS_INVITADO } desde "../servicios/recompensas/reglasRecompensas"
+
+nuevo comando Premios {
+    descripcion "Qué ganas al hacer cada cosa en el servidor"
+
+    var lineas es [
+        tablaPremios(),
+        "**Bot**: XP para sorteos y blackjack. **TIB**: XP de tu nivel en The Indie Brand. **TBC**: monedas de TIB.",
+        "",
+        "• Invitar: el XP de TIB llega si la persona se queda {DIAS_INVITADO} días.",
+        "• Bump: uno premiado cada 2 horas en el servidor.",
+        "• Sorteo: premia la primera entrada de cada sorteo."
+    ]
+
+    enviar mensaje {
+        embed {
+            titulo "Premios"
+            descripcion lineas.unir(intro)
+        }
+    }
+}

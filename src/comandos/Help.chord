@@ -1,0 +1,29 @@
+nuevo comando Help {
+    descripcion "Lista de comandos y para qué sirven"
+
+    var lineas es [
+        "**Ganar cosas**",
+        "`/premios` qué ganas haciendo qué",
+        "`/sorteo` participa en el sorteo abierto",
+        "`/blackjack` apuesta tu XP",
+        "",
+        "**Tus datos**",
+        "`/xp` tu XP del bot",
+        "`/cuenta` (o `!tbc`) tus TBC y tu nivel de TIB",
+        "",
+        "**Cómo funciona**",
+        "`/info-xp` · `/info-sorteos` · `/info-blackjack` · `/info-tib`",
+        "",
+        "**Otros**",
+        "`/avatar` · `/ping`",
+        "",
+        "Todos funcionan también con `!`."
+    ]
+
+    enviar mensaje {
+        embed {
+            titulo "Comandos"
+            descripcion lineas.unir(intro)
+        }
+    }
+}

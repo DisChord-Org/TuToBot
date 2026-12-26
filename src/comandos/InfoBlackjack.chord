@@ -1,0 +1,24 @@
+importar { APUESTA_MAXIMA } desde "../servicios/blackjack/reglasBlackjack"
+importar { TOPE_XP } desde "../servicios/xp/reglasXP"
+
+nuevo comando InfoBlackjack {
+    descripcion "Cómo jugar al blackjack"
+
+    var lineas es [
+        "Acércate a 21 sin pasarte y gana al crupier, que pide hasta 17.",
+        "",
+        "• `/blackjack` con una apuesta de 1 a {APUESTA_MAXIMA} XP",
+        "• **Pedir** otra carta o **Plantarse**",
+        "• Ganas: cobras el doble. Empate: recuperas la apuesta.",
+        "• Blackjack de entrada: cobras 2,5 veces.",
+        "• Si dejas de jugar un minuto, pierdes la apuesta.",
+        "• Nunca pasas de {TOPE_XP} XP."
+    ]
+
+    enviar mensaje {
+        embed {
+            titulo "Blackjack"
+            descripcion lineas.unir(intro)
+        }
+    }
+}

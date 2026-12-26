@@ -1,0 +1,18 @@
+nuevo comando InfoSorteos {
+    descripcion "Cómo funcionan los sorteos"
+
+    var lineas es [
+        "El staff abre un sorteo con un premio, un coste en XP y un máximo de entradas por persona.",
+        "",
+        "• Entras con `/sorteo`. Cada entrada cuesta XP y **no se devuelve**, ganes o no.",
+        "• Más entradas, más opciones de ganar.",
+        "• Solo hay un sorteo a la vez."
+    ]
+
+    enviar mensaje {
+        embed {
+            titulo "Sorteos"
+            descripcion lineas.unir(intro)
+        }
+    }
+}

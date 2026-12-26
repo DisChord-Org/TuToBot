@@ -1,0 +1,4 @@
+// ¿El mensaje empieza mencionando al bot? (DisChord aún no lo trae: se mira con js()).
+exportar funcion esMencion(cli, texto tipo texto) -> booleano {
+    devolver js("new RegExp('^<@!?' + cli.botId + '>').test(texto.trim())")
+}

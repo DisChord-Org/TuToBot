@@ -1,0 +1,27 @@
+importar { esStaffAlianzas } desde "../servicios/alianzas/esStaffAlianzas"
+importar { CANAL_ALIANZAS, ALIANZAS_POR_SEMANA } desde "../servicios/alianzas/reglasAlianzas"
+
+nuevo comando InfoAlianzas {
+    descripcion "Staff: cómo se cuentan las alianzas"
+    ignorar "Slashs"
+
+    var lineas es [
+        "• Cada mensaje tuyo en <#{CANAL_ALIANZAS}> cuenta como una alianza.",
+        "• Debes {ALIANZAS_POR_SEMANA} por semana (lunes a domingo, hora UTC).",
+        "• Lo que no hagas se acumula; hacer de más no adelanta semanas.",
+        "• El bot te avisa por MD. Estado del staff: `!alianzas`."
+    ]
+
+    si (esStaffAlianzas(js("contexto.member"))) {
+        enviar mensaje {
+            embed {
+                titulo "Alianzas"
+                descripcion lineas.unir(intro)
+            }
+        }
+    } sino {
+        enviar mensaje {
+            contenido "Este comando es solo para el staff."
+        }
+    }
+}

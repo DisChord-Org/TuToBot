@@ -1,0 +1,26 @@
+// La tabla de premios, sacada de las reglas: si cambian allí, cambia aquí.
+importar { ent } desde "lib:ent"
+importar { PREMIO_BOOST, PREMIO_BUMP, PREMIO_VOTO, PREMIO_INVITACION, PREMIO_SORTEO, XP_BOT_BUMP, XP_BOT_VOTO } desde "../recompensas/reglasRecompensas"
+importar { XP_BOOST, XP_INVITACION } desde "../xp/reglasXP"
+
+// Las columnas se alinean rellenando con espacios.
+funcion fila(accion tipo texto, xpBot, tib, tbc) -> texto {
+    devolver accion.rellenarFinal(18) mas "{xpBot}".rellenarInicio(4) mas "{tib}".rellenarInicio(5) mas "{tbc}".rellenarInicio(5)
+}
+
+exportar funcion tablaPremios() -> texto {
+    var filas es [
+        "```",
+        fila("Haces", "Bot", "TIB", "TBC"),
+        fila("Boost", XP_BOOST, PREMIO_BOOST.xpTib, PREMIO_BOOST.tbc),
+        fila("Bump (/bump)", XP_BOT_BUMP, PREMIO_BUMP.xpTib, PREMIO_BUMP.tbc),
+        fila("Invitar a alguien", XP_INVITACION, PREMIO_INVITACION.xpTib, "-"),
+        fila("Entrar en sorteo", "-", PREMIO_SORTEO.xpTib, "-")
+    ]
+    // Votar solo sale cuando top.gg está configurado
+    si (ent.TOPGG_SECRETOS no_igual indefinido) {
+        filas.agregar(fila("Votar en top.gg", XP_BOT_VOTO, PREMIO_VOTO.xpTib, PREMIO_VOTO.tbc))
+    }
+    filas.agregar("```")
+    devolver filas.unir(intro)
+}

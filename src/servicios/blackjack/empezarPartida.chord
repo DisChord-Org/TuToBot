@@ -1,11 +1,10 @@
 // Cobra la apuesta y reparte. `sesion` identifica el comando que la empezó. Devuelve el texto y si hay que poner botones.
 importar { PartidaBlackjack } desde "../../modelos/PartidaBlackjack"
 importar { partidas } desde "./partidas"
+importar { APUESTA_MAXIMA } desde "./reglasBlackjack"
 importar { seguirPartida } desde "./seguirPartida"
 importar { xpPagar } desde "../xp/cobrarYPagarXP"
 importar { xpSaldo } desde "../xp/saldoXP"
-
-var APUESTA_MAXIMA es 20
 
 exportar
 @asincrono
