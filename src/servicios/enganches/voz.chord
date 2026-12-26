@@ -5,7 +5,9 @@ importar { xpPorMinutoVoz } desde "../xp/xpPorMinutoVoz"
 var enLlamada es nuevo Mapa()
 var relojInstalado es falso
 
-funcion alCambiarVoz(estado) {
+funcion alCambiarVoz(cambio) {
+    // Seyfert entrega [estado nuevo, estado anterior]
+    var estado es js("Array.isArray(cambio) ? cambio[0] : cambio")
     var esBot es js("Boolean(estado.member && estado.member.user && estado.member.user.bot)")
     si (esBot) {
         devolver 0
@@ -26,7 +28,7 @@ funcion cadaMinuto() {
 }
 
 exportar funcion engancharVoz(cli) {
-    js("cli.events.values.VOICE_STATE_UPDATE = { data: { name: 'voiceStateUpdate' }, run: (estado) => alCambiarVoz(estado) }")
+    js("cli.events.values.VOICE_STATE_UPDATE = { data: { name: 'voiceStateUpdate' }, run: (cambio) => alCambiarVoz(cambio) }")
     si (no relojInstalado) {
         relojInstalado es verdadero
         js("setInterval(() => cadaMinuto(), 60000)")

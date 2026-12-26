@@ -3,7 +3,9 @@
 importar { xpPorBoost } desde "../xp/xpPorBoost"
 
 @asincrono
-funcion alActualizarMiembro(miembro) {
+funcion alActualizarMiembro(cambio) {
+    // Seyfert entrega [miembro nuevo, miembro anterior]
+    var miembro es js("Array.isArray(cambio) ? cambio[0] : cambio")
     var fecha es js("miembro.premiumSince ? String(miembro.premiumSince) : ''")
     si (fecha igual "") {
         devolver 0
