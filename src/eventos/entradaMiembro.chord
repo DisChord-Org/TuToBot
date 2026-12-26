@@ -1,10 +1,14 @@
 importar { alEntrarMiembro } desde "../servicios/enganches/alEntrarMiembro"
 
 nuevo evento entradaMiembro {
-    alEntrarMiembro(cliente, miembro)
+    var invitador es alEntrarMiembro(cliente, miembro)
+    var bienvenida es "¡<@" mas miembro.id mas "> se ha dejado caer en el servidor! ╰(*°▽°*)╯"
+    si (invitador no_igual "") {
+        bienvenida es bienvenida mas intro mas "Entró por invitación de <@{invitador}>."
+    }
 
     enviar mensaje {
         canal "1031289466708561931"
-        contenido "¡<@" mas miembro.id mas "> se ha dejado caer en el servidor! ╰(*°▽°*)╯"
+        contenido bienvenida
     }
 }

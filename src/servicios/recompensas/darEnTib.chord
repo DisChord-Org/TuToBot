@@ -1,0 +1,31 @@
+// Suma XP ("xp") o TBC ("credit") en The Indie Brand. La referencia evita pagar dos veces.
+importar { ent } desde "lib:ent"
+
+// `enviar` es palabra reservada y no se puede importar de lib:internet: se usa fetch con js().
+@asincrono
+funcion pedir(url tipo texto, cuerpo) {
+    var clave es "Bearer {ent.TBC_API}"
+
+    devolver js("fetch(url, { method: 'POST', headers: { Authorization: clave, 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo), signal: AbortSignal.timeout(10000) }).then(async r => ({ ok: r.ok, estado: r.status, datos: await r.json().catch(() => ({})) })).catch(() => ({ ok: false, estado: 0 }))")
+}
+
+// Devuelve "dado", "repetido" (ya se pagó antes) o "fallo".
+exportar
+@asincrono
+funcion darEnTib(id tipo texto, ruta tipo texto, cantidad tipo numero, motivo tipo texto, referencia tipo texto) -> texto {
+    var cuerpo es {}
+    cuerpo.amount es cantidad
+    cuerpo.reason es motivo
+    cuerpo.reference es referencia
+
+    var respuesta es pedir("https://theindiebrand.es/api/tbc/users/{id}/{ruta}", cuerpo)
+
+    si (no respuesta.ok) {
+        consola.imprimir("TIB: no se pudo pagar {referencia} (estado {respuesta.estado})")
+        devolver "fallo"
+    }
+    si (respuesta.datos.applied) {
+        devolver "dado"
+    }
+    devolver "repetido"
+}

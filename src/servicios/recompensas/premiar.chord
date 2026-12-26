@@ -1,0 +1,39 @@
+// Paga un premio y avisa por MD solo de lo que se ha dado de verdad.
+importar { darEnTib } desde "./darEnTib"
+importar { enviarMD } desde "../discord/enviarMD"
+importar { verXP } desde "../xp/saldoXP"
+
+// unidadesBot: XP del bot ya sumado antes. Devuelve falso si algún pago de TIB falló.
+exportar
+@asincrono
+funcion premiar(cli, id tipo texto, premio, unidadesBot tipo numero, referencia tipo texto) -> booleano {
+    var dado es []
+    var todoBien es verdadero
+
+    si (unidadesBot mayor 0) {
+        dado.agregar("{verXP(unidadesBot)} XP del bot")
+    }
+    si (premio.xpTib mayor 0) {
+        var xp es darEnTib(id, "xp", premio.xpTib, premio.motivo, "{referencia}-xp")
+        si (xp igual "dado") {
+            dado.agregar("{premio.xpTib} XP de TIB")
+        }
+        si (xp igual "fallo") {
+            todoBien es falso
+        }
+    }
+    si (premio.tbc mayor 0) {
+        var tbc es darEnTib(id, "credit", premio.tbc, premio.motivo, "{referencia}-tbc")
+        si (tbc igual "dado") {
+            dado.agregar("{premio.tbc} TBC")
+        }
+        si (tbc igual "fallo") {
+            todoBien es falso
+        }
+    }
+
+    si (dado.longitud mayor 0) {
+        enviarMD(cli, id, "🎁 {premio.motivo}: has ganado " mas dado.unir(", ") mas ".")
+    }
+    devolver todoBien
+}

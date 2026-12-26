@@ -1,0 +1,36 @@
+// Bump: DISBOARD responde con una imagen concreta cuando el bump sale bien.
+importar { obtener, establecer } desde "lib:bdlocal"
+importar { RUTA_RECOMPENSAS } desde "./datosRecompensas"
+importar { ID_DISBOARD, ESPERA_BUMP, XP_BOT_BUMP, PREMIO_BUMP } desde "./reglasRecompensas"
+importar { premiar } desde "./premiar"
+importar { xpAnadir } desde "../xp/cobrarYPagarXP"
+
+// Id de quien hizo el bump, o "" si el mensaje no es un bump correcto.
+funcion quienHizoBump(mensaje) -> texto {
+    si (mensaje.autor.id no_igual ID_DISBOARD) {
+        devolver ""
+    }
+    var bien es js("mensaje.embeds.some(e => String(e.image?.url ?? '').includes('bot-command-image-bump'))")
+    si (no bien) {
+        devolver ""
+    }
+    devolver js("String(mensaje.interactionMetadata?.user?.id ?? mensaje.interaction?.user?.id ?? '')")
+}
+
+exportar
+@asincrono
+funcion bumpPorMensaje(cli, mensaje) {
+    var id es quienHizoBump(mensaje)
+    si (id igual "") {
+        devolver 0
+    }
+
+    var clave es "bump." mas mensaje.servidorId
+    var ultimo es obtener(RUTA_RECOMPENSAS, clave)
+    si (ultimo no_igual indefinido y Fecha.ahora() menos ultimo menor ESPERA_BUMP) {
+        devolver 0
+    }
+    establecer(RUTA_RECOMPENSAS, clave, Fecha.ahora())
+
+    premiar(cli, id, PREMIO_BUMP, xpAnadir(id, XP_BOT_BUMP), "bump-{mensaje.id}")
+}

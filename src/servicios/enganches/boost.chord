@@ -1,18 +1,24 @@
 // Boost: cuando alguien empieza a boostear, Discord rellena premiumSince.
 // DisChord aún no tiene este evento: se engancha a mano en Seyfert con js().
 importar { xpPorBoost } desde "../xp/xpPorBoost"
+importar { premiar } desde "../recompensas/premiar"
+importar { PREMIO_BOOST } desde "../recompensas/reglasRecompensas"
 
 @asincrono
-funcion alActualizarMiembro(cambio) {
+funcion alActualizarMiembro(cli, cambio) {
     // Seyfert entrega [miembro nuevo, miembro anterior]
     var miembro es js("Array.isArray(cambio) ? cambio[0] : cambio")
     var fecha es js("miembro.premiumSince ? String(miembro.premiumSince) : ''")
     si (fecha igual "") {
         devolver 0
     }
-    xpPorBoost(miembro.id, fecha)
+    var boost es xpPorBoost(miembro.id, fecha)
+    si (boost.nuevo_boost) {
+        var momento es js("Date.parse(fecha)")
+        premiar(cli, miembro.id, PREMIO_BOOST, boost.unidades, "boost-{miembro.id}-{momento}")
+    }
 }
 
 exportar funcion engancharBoost(cli) {
-    js("cli.events.values.GUILD_MEMBER_UPDATE = { data: { name: 'guildMemberUpdate' }, run: (miembro) => alActualizarMiembro(miembro) }")
+    js("cli.events.values.GUILD_MEMBER_UPDATE = { data: { name: 'guildMemberUpdate' }, run: (cambio) => alActualizarMiembro(cli, cambio) }")
 }

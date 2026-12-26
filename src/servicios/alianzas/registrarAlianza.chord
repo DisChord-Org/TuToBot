@@ -1,7 +1,7 @@
 // Un staff ha publicado una alianza: se anota y se le avisa por MD.
 // Primero se guardan los datos; si el MD falla, el registro se mantiene.
 importar { leerPerfil, guardarPerfil } desde "./perfilesAlianzas"
-importar { enviarMD } desde "./enviarMD"
+importar { enviarMD } desde "../discord/enviarMD"
 importar { textoAlianzaRegistrada, textoAlianzaDeMas } desde "./textosAlianzas"
 
 exportar

@@ -1,0 +1,19 @@
+// Cuánto da cada acción. xpTib y tbc se pagan con la API de The Indie Brand.
+exportar var PREMIO_BOOST es { xpTib 250 tbc 20 motivo "Boost del servidor" }
+exportar var PREMIO_BUMP es { xpTib 10 tbc 3 motivo "Bump del servidor" }
+exportar var PREMIO_VOTO es { xpTib 20 tbc 2 motivo "Voto en top.gg" }
+exportar var PREMIO_INVITACION es { xpTib 50 tbc 0 motivo "Invitación que se queda" }
+exportar var PREMIO_SORTEO es { xpTib 25 tbc 0 motivo "Participar en un sorteo" }
+// Solo XP del bot: el de TIB llega cuando la persona invitada lleva 7 días
+exportar var AVISO_INVITACION es { xpTib 0 tbc 0 motivo "Invitaste a alguien" }
+
+// XP del bot (el de los sorteos)
+exportar var XP_BOT_BUMP es 2
+exportar var XP_BOT_VOTO es 3
+
+// Invitaciones: días que debe quedarse la persona invitada
+exportar var DIAS_INVITADO es 7
+
+// Bump: se detecta el mensaje de DISBOARD; solo se premia uno cada 2 horas
+exportar var ID_DISBOARD es "302050872383242240"
+exportar var ESPERA_BUMP es 7200000

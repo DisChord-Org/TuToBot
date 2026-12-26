@@ -1,15 +1,21 @@
 // 25 XP una sola vez por boost (cada boost se reconoce por su fecha).
 importar { ServicioXP } desde "./ServicioXP"
-importar { XP_BOOST } desde "./reglasXP"
+importar { guardarPerfil } desde "./perfilesGuardados"
+importar { ESCALA, XP_BOOST } desde "./reglasXP"
 
+// Devuelve si el boost es nuevo y las unidades que entraron (0 si ya está en el tope).
 exportar
 @asincrono
-funcion xpPorBoost(id tipo texto, fecha tipo texto) -> numero {
+funcion xpPorBoost(id tipo texto, fecha tipo texto) {
     var servicio es nuevo ServicioXP(id)
+    var resultado es { nuevo_boost falso unidades 0 }
 
-    si (servicio.perfil.boostDesde igual fecha) {
-        devolver 0
+    si (servicio.perfil.boostDesde no_igual fecha) {
+        servicio.perfil.boostDesde es fecha
+        resultado.nuevo_boost es verdadero
+        // sumar + guardarPerfil: un método asíncrono de la instancia no se esperaría solo
+        resultado.unidades es servicio.sumar(XP_BOOST por ESCALA)
+        guardarPerfil(servicio.perfil)
     }
-    servicio.perfil.boostDesde es fecha
-    devolver servicio.añadirXP(XP_BOOST)
+    devolver resultado
 }

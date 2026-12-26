@@ -1,16 +1,22 @@
 // 5 XP por invitar a alguien, máximo 1 invitación al día.
 importar { ServicioXP } desde "./ServicioXP"
-importar { XP_INVITACION, MAX_INVITACIONES_DIA } desde "./reglasXP"
+importar { guardarPerfil } desde "./perfilesGuardados"
+importar { ESCALA, XP_INVITACION, MAX_INVITACIONES_DIA } desde "./reglasXP"
 
+// Devuelve si cuenta (queda hueco hoy) y las unidades que entraron.
 exportar
 @asincrono
-funcion xpPorInvitacion(id tipo texto) -> numero {
+funcion xpPorInvitacion(id tipo texto) {
     var servicio es nuevo ServicioXP(id)
     var perfil es servicio.perfil
+    var resultado es { cuenta falso unidades 0 }
 
-    si (perfil.invitacionesHoy mayor_igual MAX_INVITACIONES_DIA) {
-        devolver 0
+    si (perfil.invitacionesHoy menor MAX_INVITACIONES_DIA) {
+        perfil.invitacionesHoy es perfil.invitacionesHoy mas 1
+        resultado.cuenta es verdadero
+        // sumar + guardarPerfil: un método asíncrono de la instancia no se esperaría solo
+        resultado.unidades es servicio.sumar(XP_INVITACION por ESCALA)
+        guardarPerfil(servicio.perfil)
     }
-    perfil.invitacionesHoy es perfil.invitacionesHoy mas 1
-    devolver servicio.añadirXP(XP_INVITACION)
+    devolver resultado
 }

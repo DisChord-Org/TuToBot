@@ -1,0 +1,14 @@
+// Arranca el servidor de votos y revisa cada hora las invitaciones pendientes.
+importar { abrirServidorVotos } desde "../recompensas/servidorVotos"
+importar { revisarInvitados } desde "../recompensas/invitaciones"
+
+var instalado es falso
+
+exportar funcion engancharRecompensas(cli) {
+    si (instalado) {
+        devolver 0
+    }
+    instalado es verdadero
+    abrirServidorVotos(cli)
+    js("const revisar = () => revisarInvitados(cli).catch(e => console.error('Invitados:', e)); revisar(); setInterval(revisar, 3600000)")
+}

@@ -1,0 +1,23 @@
+// Alguien ha votado un bot en top.gg.
+importar { obtener, establecer } desde "lib:bdlocal"
+importar { RUTA_RECOMPENSAS } desde "./datosRecompensas"
+importar { XP_BOT_VOTO, PREMIO_VOTO } desde "./reglasRecompensas"
+importar { premiar } desde "./premiar"
+importar { xpAnadir } desde "../xp/cobrarYPagarXP"
+
+exportar
+@asincrono
+funcion votoTopgg(cli, aviso) {
+    // top.gg también manda avisos de prueba: esos no dan nada
+    si (aviso.type no_igual "vote.create") {
+        devolver 0
+    }
+    var clave es "votos." mas aviso.data.id
+    si (obtener(RUTA_RECOMPENSAS, clave) no_igual indefinido) {
+        devolver 0
+    }
+    establecer(RUTA_RECOMPENSAS, clave, verdadero)
+
+    var id es aviso.data.user.platform_id
+    premiar(cli, id, PREMIO_VOTO, xpAnadir(id, XP_BOT_VOTO), "topgg-{aviso.data.id}")
+}

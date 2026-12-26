@@ -1,0 +1,5 @@
+// Lo que hay que recordar de los premios, en datos/recompensas.json.
+importar { cargar } desde "lib:bdlocal"
+
+exportar var RUTA_RECOMPENSAS es "datos/recompensas.json"
+cargar(RUTA_RECOMPENSAS)

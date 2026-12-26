@@ -1,12 +1,23 @@
-// Da el XP de invitación a quien invitó al nuevo miembro (nunca a uno mismo).
+// Busca quién invitó al nuevo miembro y le premia (nunca a uno mismo).
 importar { buscarInvitador } desde "./invitaciones"
 importar { xpPorInvitacion } desde "../xp/xpPorInvitacion"
+importar { premiar } desde "../recompensas/premiar"
+importar { apuntarInvitado } desde "../recompensas/invitaciones"
+importar { AVISO_INVITACION } desde "../recompensas/reglasRecompensas"
 
+// Devuelve el id de quien invitó, o "" si no se sabe.
 exportar
 @asincrono
-funcion alEntrarMiembro(cli, miembro) {
+funcion alEntrarMiembro(cli, miembro) -> texto {
     var invitador es buscarInvitador(cli, miembro)
-    si (invitador no_igual "" y invitador no_igual miembro.id) {
-        xpPorInvitacion(invitador)
+    si (invitador igual "" o invitador igual miembro.id) {
+        devolver ""
     }
+
+    var invitacion es xpPorInvitacion(invitador)
+    si (invitacion.cuenta) {
+        apuntarInvitado(invitador, miembro.id, miembro.guildId)
+        premiar(cli, invitador, AVISO_INVITACION, invitacion.unidades, "invitacion-{miembro.id}")
+    }
+    devolver invitador
 }

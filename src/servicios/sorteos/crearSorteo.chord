@@ -15,6 +15,7 @@ funcion crearSorteo(id tipo texto, premio tipo texto, coste tipo numero, maximo 
 
     var sorteo es {
         abierto verdadero
+        creado Fecha.ahora()
         premio premio
         coste coste
         maximo maximo

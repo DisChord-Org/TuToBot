@@ -1,0 +1,21 @@
+// Comprueba que el aviso viene de top.gg: firma HMAC de "{t}.{cuerpo}" con el secreto del bot.
+// Vale cualquiera de los secretos de TOPGG_SECRETOS (uno por bot) y avisos de hace menos de 5 minutos.
+importar { ent } desde "lib:ent"
+
+exportar funcion firmaValida(cripto, cabecera, cuerpo tipo texto) -> booleano {
+    var partes es js("Object.fromEntries(String(cabecera).split(',').map(p => p.split('=')))")
+    var reciente es js("Math.abs(Date.now() / 1000 - Number(partes.t)) <= 300")
+    si (no reciente) {
+        devolver falso
+    }
+    var recibida es js("Buffer.from(String(partes.v1), 'hex')")
+    var secretos es ent.TOPGG_SECRETOS.partir(",")
+
+    para (secreto en secretos) {
+        var buena es js("cripto.createHmac('sha256', secreto.trim()).update(partes.t + '.' + cuerpo).digest()")
+        si (secreto no_igual "" y js("buena.length === recibida.length && cripto.timingSafeEqual(buena, recibida)")) {
+            devolver verdadero
+        }
+    }
+    devolver falso
+}

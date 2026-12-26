@@ -6,23 +6,32 @@ importar { xpSaldo } desde "../xp/saldoXP"
 
 exportar
 @asincrono
-funcion entrarSorteo(id tipo texto) -> texto {
+funcion entrarSorteo(id tipo texto) {
+    // referencia: solo tiene valor en la primera participación, que es la que premia TIB
+    var resultado es { texto "" referencia "" }
     si (no hayAbierto()) {
-        devolver "No hay ningún sorteo abierto."
+        resultado.texto es "No hay ningún sorteo abierto."
+        devolver resultado
     }
 
     var sorteo es obtener(RUTA_SORTEOS, "sorteo")
     var entradas es entradasDe(id)
     si (entradas mayor_igual sorteo.maximo) {
-        devolver "Ya has usado tus {sorteo.maximo} participaciones en este sorteo."
+        resultado.texto es "Ya has usado tus {sorteo.maximo} participaciones en este sorteo."
+        devolver resultado
     }
 
     var pagado es xpPagar(id, sorteo.coste)
     si (no pagado) {
-        devolver "Necesitas {sorteo.coste} XP para participar y tienes {xpSaldo(id)}."
+        resultado.texto es "Necesitas {sorteo.coste} XP para participar y tienes {xpSaldo(id)}."
+        devolver resultado
     }
 
     var nuevas es entradas mas 1
     establecer(RUTA_SORTEOS, "sorteo.participantes." mas id, nuevas)
-    devolver "Participas en {sorteo.premio} ({nuevas}/{sorteo.maximo}). Te quedan {xpSaldo(id)} XP."
+    si (entradas igual 0) {
+        resultado.referencia es "sorteo-{sorteo.creado}-{id}"
+    }
+    resultado.texto es "Participas en {sorteo.premio} ({nuevas}/{sorteo.maximo}). Te quedan {xpSaldo(id)} XP."
+    devolver resultado
 }

@@ -1,7 +1,11 @@
+importar { bumpPorMensaje } desde "../servicios/recompensas/bumpPorMensaje"
 importar { xpPorMensaje } desde "../servicios/xp/xpPorMensaje"
 importar { alianzaPorMensaje } desde "../servicios/alianzas/alianzaPorMensaje"
 
 nuevo evento mensajeCreado {
+    // Va fuera del filtro de bots: DISBOARD es un bot
+    bumpPorMensaje(cliente, mensaje)
+
     si (no mensaje.autor.esBot) {
         xpPorMensaje(mensaje.autor.id)
         alianzaPorMensaje(cliente, mensaje.canalId, mensaje.miembro, mensaje.autor.id)

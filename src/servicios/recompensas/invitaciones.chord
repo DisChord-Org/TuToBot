@@ -1,0 +1,55 @@
+// El premio de TIB por invitar se paga cuando la persona invitada lleva 7 días dentro.
+importar { obtener, establecer, borrar } desde "lib:bdlocal"
+importar { RUTA_RECOMPENSAS } desde "./datosRecompensas"
+importar { DIAS_INVITADO, PREMIO_INVITACION } desde "./reglasRecompensas"
+importar { premiar } desde "./premiar"
+
+exportar
+@asincrono
+funcion apuntarInvitado(invitador tipo texto, invitado tipo texto, servidorId tipo texto) {
+    var pendiente es {}
+    pendiente.invitador es invitador
+    pendiente.servidorId es servidorId
+    pendiente.desde es Fecha.ahora()
+    establecer(RUTA_RECOMPENSAS, "invitados." mas invitado, pendiente)
+}
+
+// "dentro", "fuera" o "error" (no se sabe: se vuelve a mirar en la siguiente hora).
+@asincrono
+funcion estado(cli, servidorId tipo texto, id tipo texto) {
+    devolver js("cli.members.fetch(servidorId, id, true).then(() => 'dentro').catch(e => /Unknown Member/.test(String(e?.message) + JSON.stringify(e?.metadata ?? '')) ? 'fuera' : 'error')")
+}
+
+@asincrono
+funcion revisar(cli, invitado tipo texto) {
+    var pendiente es obtener(RUTA_RECOMPENSAS, "invitados." mas invitado)
+    // bdlocal deja la clave vacía en memoria al borrar
+    si (pendiente igual indefinido) {
+        devolver 0
+    }
+    si (Fecha.ahora() menos pendiente.desde menor DIAS_INVITADO por 86400000) {
+        devolver 0
+    }
+
+    var sigue es estado(cli, pendiente.servidorId, invitado)
+    si (sigue igual "error") {
+        devolver 0
+    }
+    si (sigue igual "dentro") {
+        var pagado es premiar(cli, pendiente.invitador, PREMIO_INVITACION, 0, "invite-{pendiente.invitador}-{invitado}")
+        // Si TIB falla, se queda apuntado para reintentar
+        si (no pagado) {
+            devolver 0
+        }
+    }
+    borrar(RUTA_RECOMPENSAS, "invitados." mas invitado)
+}
+
+exportar
+@asincrono
+funcion revisarInvitados(cli) {
+    var pendientes es obtener(RUTA_RECOMPENSAS, "invitados")
+    para (invitado en pendientes) {
+        revisar(cli, invitado)
+    }
+}

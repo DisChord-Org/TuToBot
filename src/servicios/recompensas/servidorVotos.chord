@@ -1,0 +1,32 @@
+// Pequeño servidor web que recibe los votos de top.gg. Solo escucha en local: nginx le pasa las peticiones.
+// DisChord aún no tiene servidores web: se usa el de Node con js().
+importar { ent } desde "lib:ent"
+importar { firmaValida } desde "./firmaTopgg"
+importar { votoTopgg } desde "./votoTopgg"
+
+funcion responder(cli, cripto, firma, cuerpo tipo texto, respuesta) {
+    si (no firmaValida(cripto, firma, cuerpo)) {
+        respuesta.writeHead(401)
+        respuesta.end()
+        devolver 0
+    }
+    // Se contesta antes de premiar: top.gg solo espera 5 segundos
+    respuesta.writeHead(204)
+    respuesta.end()
+    js("Promise.resolve().then(() => votoTopgg(cli, JSON.parse(cuerpo))).catch(e => console.error('Voto de top.gg:', e))")
+}
+
+funcion atender(cli, cripto, peticion, respuesta) {
+    var cuerpo es ""
+    js("peticion.setEncoding('utf8')")
+    js("peticion.on('data', trozo => { cuerpo += trozo; if (cuerpo.length > 10000) peticion.destroy() })")
+    js("peticion.on('end', () => responder(cli, cripto, peticion.headers['x-topgg-signature'], cuerpo, respuesta))")
+}
+
+// Sin TOPGG_SECRETOS y TOPGG_PUERTO en .env no se abre nada.
+exportar funcion abrirServidorVotos(cli) {
+    si (ent.TOPGG_SECRETOS igual indefinido o ent.TOPGG_PUERTO igual indefinido) {
+        devolver 0
+    }
+    js("Promise.all([import('node:http'), import('node:crypto')]).then(([http, cripto]) => http.createServer((p, r) => atender(cli, cripto, p, r)).on('error', e => console.error('Servidor de votos:', e.message)).listen(Number(ent.TOPGG_PUERTO), '127.0.0.1'))")
+}
